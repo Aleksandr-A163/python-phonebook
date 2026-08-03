@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import Any, Dict
 
 
 @dataclass
@@ -8,7 +9,7 @@ class Contact:
     phone: str
     comment: str = ""
 
-    def to_dict(self) -> dict:
+    def to_dict(self) -> Dict[str, Any]:
         return {
             "id": self.contact_id,
             "name": self.name,
@@ -17,7 +18,7 @@ class Contact:
         }
 
     @classmethod
-    def from_dict(cls, data: dict) -> "Contact":
+    def from_dict(cls, data: Dict[str, Any]) -> "Contact":
         return cls(
             contact_id=int(data["id"]),
             name=str(data["name"]),

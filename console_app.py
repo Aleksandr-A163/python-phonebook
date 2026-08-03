@@ -1,3 +1,6 @@
+from typing import List, Optional
+
+from contacts import Contact
 from phonebook import PhoneBook
 from storage import ContactStorage
 
@@ -9,7 +12,8 @@ class ConsoleApp:
         self.has_changes = False
 
     def run(self) -> None:
-        while True:
+        is_running = True
+        while is_running:
             self._show_menu()
             choice = input("Выберите действие: ").strip()
 
@@ -28,8 +32,7 @@ class ConsoleApp:
             elif choice == "7":
                 self.delete_contact()
             elif choice == "8":
-                if self.exit_app():
-                    break
+                is_running = not self.exit_app()
             else:
                 print("Нет такого пункта меню.")
 
@@ -120,7 +123,7 @@ class ConsoleApp:
         print("7. Удалить контакт")
         print("8. Выход")
 
-    def _print_contacts(self, contacts) -> None:
+    def _print_contacts(self, contacts: List[Contact]) -> None:
         if not contacts:
             print("Контакты не найдены.")
             return
@@ -134,13 +137,14 @@ class ConsoleApp:
             )
 
     def _read_required(self, prompt: str) -> str:
-        while True:
+        value = ""
+        while not value:
             value = input(prompt).strip()
-            if value:
-                return value
-            print("Поле не должно быть пустым.")
+            if not value:
+                print("Поле не должно быть пустым.")
+        return value
 
-    def _read_contact_id(self) -> int | None:
+    def _read_contact_id(self) -> Optional[int]:
         value = input("Введите ID контакта: ").strip()
         try:
             return int(value)

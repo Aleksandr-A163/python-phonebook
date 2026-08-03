@@ -1,11 +1,13 @@
+from typing import List, Optional
+
 from contacts import Contact
 
 
 class PhoneBook:
-    def __init__(self, contacts: list[Contact] | None = None) -> None:
-        self.contacts = contacts or []
+    def __init__(self, contacts: Optional[List[Contact]] = None) -> None:
+        self.contacts: List[Contact] = contacts or []
 
-    def get_all(self) -> list[Contact]:
+    def get_all(self) -> List[Contact]:
         return self.contacts
 
     def add_contact(self, name: str, phone: str, comment: str = "") -> Contact:
@@ -18,12 +20,12 @@ class PhoneBook:
         self.contacts.append(contact)
         return contact
 
-    def find_contacts(self, query: str) -> list[Contact]:
+    def find_contacts(self, query: str) -> List[Contact]:
         query = query.strip().lower()
         if not query:
             return []
 
-        result = []
+        result: List[Contact] = []
         for contact in self.contacts:
             fields = [
                 str(contact.contact_id),
@@ -36,7 +38,7 @@ class PhoneBook:
 
         return result
 
-    def get_by_id(self, contact_id: int) -> Contact | None:
+    def get_by_id(self, contact_id: int) -> Optional[Contact]:
         for contact in self.contacts:
             if contact.contact_id == contact_id:
                 return contact
@@ -45,9 +47,9 @@ class PhoneBook:
     def update_contact(
         self,
         contact_id: int,
-        name: str | None = None,
-        phone: str | None = None,
-        comment: str | None = None,
+        name: Optional[str] = None,
+        phone: Optional[str] = None,
+        comment: Optional[str] = None,
     ) -> bool:
         contact = self.get_by_id(contact_id)
         if contact is None:
